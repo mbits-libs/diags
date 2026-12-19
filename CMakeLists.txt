@@ -171,4 +171,6 @@ enable_testing()
 add_subdirectory(tests)
 endif()
 
-include (CPack)
+if (DIAGS_STANDALONE)
+  include (CPack)
+endif()
