@@ -1,9 +1,9 @@
 // Copyright (c) 2018 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
-#include <fmt/format.h>
 #include <diags/printer.hpp>
 #include <diags/sources.hpp>
+#include <format>
 #include <numeric>
 
 namespace diags {
@@ -55,8 +55,9 @@ namespace diags {
 		    std::string_view{reinterpret_cast<char const*>(u8filename.data()),
 		                     u8filename.size()};
 
-		return fmt::format(fmt::runtime(links_fmt[index]), filepath, pos.line,
-		                   pos.column);
+		return std::vformat(
+		    links_fmt[index],
+		    std::make_format_args(filepath, pos.line, pos.column));
 	}
 
 	printer::line_indices printer::prepare_hint_lines(std::string_view line,

@@ -1,10 +1,39 @@
 // Copyright (c) 2020 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
-#include <fmt/format.h>
+#include <array>
 #include <diags/string.hpp>
+#include <format>
+#include <utility>
 
 namespace diags::noenum::string {
+	namespace {
+		// std::format_args cannot be built from a runtime-sized array, so
+		// dispatch on the argument count to a std::vformat call with that
+		// many arguments.
+		constexpr std::size_t max_format_args = 32;
+
+		using vformat_fn = std::string (*)(std::string_view,
+		                                   std::string const*);
+
+		template <std::size_t N>
+		std::string vformat_n(std::string_view subject,
+		                      std::string const* args) {
+			return [&]<std::size_t... I>(std::index_sequence<I...>) {
+				return std::vformat(subject, std::make_format_args(args[I]...));
+			}(std::make_index_sequence<N>{});
+		}
+
+		template <std::size_t... N>
+		constexpr std::array<vformat_fn, sizeof...(N)> vformat_table(
+		    std::index_sequence<N...>) {
+			return {&vformat_n<N>...};
+		}
+
+		constexpr auto vformat_dispatch =
+		    vformat_table(std::make_index_sequence<max_format_args + 1>{});
+	}  // namespace
+
 	std::string singular::dbg() const {
 		return "singular{" + std::to_string(id) + "}";
 	}
@@ -61,15 +90,10 @@ namespace diags::noenum::string {
 		for (auto const& arg : arguments_)
 			storage.push_back(arg.format(tr));
 
-		auto args_data =
-		    std::make_unique<fmt::format_args::format_arg[]>(arguments_.size());
-		auto it = args_data.get();
-		for (auto const& arg : storage)
-			*it++ = fmt::detail::make_arg<fmt::format_context>(arg);
-		fmt::format_args f_args{args_data.get(),
-		                        static_cast<int>(arguments_.size())};
+		if (storage.size() >= vformat_dispatch.size())
+			throw std::format_error("diags: too many format arguments");
 
-		return fmt::vformat(subject, f_args);
+		return vformat_dispatch[storage.size()](subject, storage.data());
 	}
 
 	std::string argument::dbg() const {

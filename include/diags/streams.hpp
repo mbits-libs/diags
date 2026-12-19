@@ -3,11 +3,11 @@
 
 #pragma once
 
-#include <fmt/core.h>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <filesystem>
+#include <format>
 #include <vector>
 
 namespace diags {
@@ -92,21 +92,19 @@ namespace diags {
 		}
 
 		template <typename... Args>
-		inline std::size_t print(fmt::string_view format_str,
+		inline std::size_t print(std::string_view format_str,
 		                         Args const&... args) {
-			fmt::format_arg_store<fmt::format_context, Args...> as(args...);
-			return vprint(format_str, as);
+			return vprint(format_str, std::make_format_args(args...));
 		}
 
 		template <typename... Args>
-		inline std::size_t fmt(::fmt::string_view format_str,
+		inline std::size_t fmt(std::string_view format_str,
 		                       Args const&... args) {
-			::fmt::format_arg_store<::fmt::format_context, Args...> as(args...);
-			return vprint(format_str, as);
+			return vprint(format_str, std::make_format_args(args...));
 		}
 
 	private:
-		std::size_t vprint(fmt::string_view format_str, fmt::format_args args);
+		std::size_t vprint(std::string_view format_str, std::format_args args);
 	};
 
 	class std_outstream : public outstream {

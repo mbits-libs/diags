@@ -18,7 +18,7 @@ if (DIAGS_BUILD_AS_STANDALONE OR CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_
   set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
   # Standalone will be compiled with C++20 to suppport char8_t,
-  # clients need at least 17 to compile (for string_view for instance).
+  # clients need at least 20 to compile (for std::format in streams.hpp).
   set(STANDARD 20 CACHE BOOL "Tweak the required standard")
   set(CMAKE_CXX_STANDARD ${STANDARD})
   set(CMAKE_CXX_STANDARD_REQUIRED OFF)
@@ -43,7 +43,6 @@ if (DIAGS_STANDALONE)
   if (DIAGS_TESTING)
     find_package(GTest REQUIRED CONFIG)
   endif()
-  find_package(fmt REQUIRED CONFIG)
   find_package(mbits-semver REQUIRED CONFIG)
 endif()
 
@@ -138,7 +137,7 @@ set(SRCS
 add_library(${PROJECT_NAME} STATIC ${SRCS})
 
 target_compile_options(${PROJECT_NAME} PRIVATE ${DIAGS_ADDITIONAL_WALL_FLAGS})
-target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)
+target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_20)
 target_include_directories(${PROJECT_NAME}
   PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
@@ -147,7 +146,7 @@ target_include_directories(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_BINARY_DIR}/src
 )
-target_link_libraries(${PROJECT_NAME} PUBLIC fmt::fmt mbits::semver)
+target_link_libraries(${PROJECT_NAME} PUBLIC mbits::semver)
 set_target_properties(${PROJECT_NAME} PROPERTIES
   VERSION ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
 )

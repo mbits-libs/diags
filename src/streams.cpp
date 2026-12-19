@@ -1,8 +1,8 @@
 // Copyright (c) 2015 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
-#include <fmt/format.h>
 #include <diags/streams.hpp>
+#include <format>
 
 #ifdef _WIN32
 #include <io.h>
@@ -30,18 +30,22 @@ namespace diags {
 
 	outstream::~outstream() = default;
 
-	bool outstream::is_tty() const noexcept { return false; }
+	bool outstream::is_tty() const noexcept {
+		return false;
+	}
 
-	std::size_t outstream::vprint(fmt::string_view format_str,
-	                              fmt::format_args args) {
-		fmt::memory_buffer buffer;
-		fmt::vformat_to(std::back_inserter(buffer), format_str, args);
+	std::size_t outstream::vprint(std::string_view format_str,
+	                              std::format_args args) {
+		std::string buffer;
+		std::vformat_to(std::back_inserter(buffer), format_str, args);
 		return write(buffer.data(), buffer.size());
 	}
 
 	std_outstream::std_outstream(std::FILE* ptr) noexcept : ptr(ptr) {}
 
-	bool std_outstream::is_tty() const noexcept { return is_terminal(ptr); }
+	bool std_outstream::is_tty() const noexcept {
+		return is_terminal(ptr);
+	}
 
 	std::size_t std_outstream::write(void const* data,
 	                                 std::size_t length) noexcept {
