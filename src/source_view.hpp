@@ -4,8 +4,14 @@
 #pragma once
 
 #include <algorithm>
+#include <cstddef>
+#include <cstring>
 #include <diags/source_code.hpp>
 #include <diags/sources.hpp>
+#include <diags/streams.hpp>
+#include <string_view>
+#include <utility>
+#include <vector>
 
 namespace diags {
 	class source_code::source_view {

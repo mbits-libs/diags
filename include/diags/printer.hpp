@@ -2,8 +2,15 @@
 // This code is licensed under MIT license (see LICENSE for details)
 
 #pragma once
+#include <cstddef>
 #include <diags/diagnostic.hpp>
+#include <diags/location.hpp>
 #include <diags/streams.hpp>
+#include <diags/translator.hpp>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
 
 namespace diags {
 	class sources;

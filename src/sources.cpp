@@ -2,6 +2,17 @@
 // This code is licensed under MIT license (see LICENSE for details)
 
 #include <diags/sources.hpp>
+#include <cstddef>
+#include <cstring>
+#include <diags/diagnostic.hpp>
+#include <diags/location.hpp>
+#include <diags/source_code.hpp>
+#include <filesystem>
+#include <iterator>
+#include <memory>
+#include <string_view>
+#include <utility>
+#include <vector>
 #include "source_view.hpp"
 
 namespace diags {
@@ -53,7 +64,7 @@ namespace diags {
 		auto item = lookup(path);
 		if (item) {
 			std::vector<std::byte> bytes(data.length());
-			memcpy(bytes.data(), data.data(), data.length());
+			std::memcpy(bytes.data(), data.data(), data.length());
 			(item->contents =
 			     std::make_shared<source_code::source_view>(item.get()))
 			    ->data(std::move(bytes));

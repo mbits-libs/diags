@@ -2,9 +2,18 @@
 // This code is licensed under MIT license (see LICENSE for details)
 
 #include <diags/printer.hpp>
+#include <cstddef>
+#include <diags/diagnostic.hpp>
+#include <diags/location.hpp>
+#include <diags/source_code.hpp>
 #include <diags/sources.hpp>
+#include <diags/streams.hpp>
+#include <diags/translator.hpp>
 #include <format>
-#include <numeric>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
 
 namespace diags {
 	printer::printer(outstream* output,

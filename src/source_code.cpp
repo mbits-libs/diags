@@ -2,6 +2,10 @@
 // This code is licensed under MIT license (see LICENSE for details)
 
 #include <diags/source_code.hpp>
+#include <cstddef>
+#include <diags/location.hpp>
+#include <string_view>
+#include <vector>
 #include "source_view.hpp"
 
 namespace diags {

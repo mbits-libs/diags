@@ -1,10 +1,16 @@
 // Copyright (c) 2020 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
-#include <array>
 #include <diags/string.hpp>
+#include <array>
+#include <cstddef>
+#include <diags/translator.hpp>
 #include <format>
+#include <string>
+#include <string_view>
 #include <utility>
+#include <variant>
+#include <vector>
 
 namespace diags::noenum::string {
 	namespace {

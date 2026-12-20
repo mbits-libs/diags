@@ -4,10 +4,13 @@
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
 #include <cstdio>
 #include <filesystem>
 #include <format>
+#include <memory>
+#include <string>
+#include <string_view>
+#include <system_error>
 #include <vector>
 
 namespace diags {

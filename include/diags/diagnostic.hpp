@@ -2,9 +2,11 @@
 // This code is licensed under MIT license (see LICENSE for details)
 
 #pragma once
+#include <cstddef>
 #include <diags/location.hpp>
-#include <diags/streams.hpp>
 #include <diags/string.hpp>
+#include <string>
+#include <utility>
 #include <vector>
 
 namespace diags {
@@ -78,7 +80,7 @@ namespace diags {
 	inline diagnostic operator<<(location_severity const& loc_sev,
 	                             std::string const& msg) {
 		return loc_sev << noenum::string::message(
-		           noenum::string::message::string_tag{}, std::move(msg));
+		           noenum::string::message::string_tag{}, msg);
 	}
 
 	inline diagnostic operator<<(location_severity const& loc_sev,
@@ -145,7 +147,7 @@ namespace diags {
 	inline diagnostic operator<<(location_range_severity const& range_sev,
 	                             std::string const& msg) {
 		return range_sev << noenum::string::message(
-		           noenum::string::message::string_tag{}, std::move(msg));
+		           noenum::string::message::string_tag{}, msg);
 	}
 
 	inline diagnostic operator<<(location_range_severity const& range_sev,

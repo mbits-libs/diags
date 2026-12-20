@@ -2,13 +2,19 @@
 // This code is licensed under MIT license (see LICENSE for details)
 
 #include <diags/streams.hpp>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <format>
+#include <iterator>
+#include <string>
+#include <string_view>
+#include <utility>
 
 #ifdef _WIN32
 #include <io.h>
 #include <windows.h>
 #else
-#include <sys/ioctl.h>
 #include <unistd.h>
 #define _isatty(FD) isatty(FD)
 #define _fileno(OBJ) fileno(OBJ)
@@ -21,7 +27,7 @@ namespace diags {
 #endif
 		return (_isatty(_fileno(out)) != 0)
 #ifndef _WIN32
-		       && term && strcmp(term, "dumb") != 0;
+		       && term && std::strcmp(term, "dumb") != 0;
 #endif
 		;
 	}

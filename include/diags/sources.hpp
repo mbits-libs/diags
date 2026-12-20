@@ -3,11 +3,18 @@
 
 #pragma once
 
+#include <cstddef>
 #include <diags/diagnostic.hpp>
+#include <diags/location.hpp>
 #include <diags/printer.hpp>
 #include <diags/source_code.hpp>
-#include <diags/streams.hpp>
+#include <filesystem>
+#include <functional>
 #include <map>
+#include <memory>
+#include <string_view>
+#include <utility>
+#include <vector>
 
 #define SINGLE_MAP
 

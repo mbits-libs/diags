@@ -1,7 +1,12 @@
 // Copyright (c) 2015 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
+#include <cstddef>
+#include <cstdio>
 #include <diags/streams.hpp>
+#include <filesystem>
+#include <iterator>
+#include <vector>
 
 namespace diags::fs {
 	FILE* file::fopen(path file, char const* mode) noexcept {

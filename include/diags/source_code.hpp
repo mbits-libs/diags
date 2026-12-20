@@ -3,8 +3,12 @@
 
 #pragma once
 
+#include <cstddef>
 #include <diags/location.hpp>
 #include <diags/streams.hpp>
+#include <memory>
+#include <string_view>
+#include <vector>
 
 namespace diags {
 	class source_code : public instream {
